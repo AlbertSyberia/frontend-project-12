@@ -22,9 +22,7 @@ cd frontend-project-12
 ```
 
 ## Использование
-
-<!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
-
+[Посмотреть можно здесь](https://frontend-project-12-t98v.onrender.com/)
 ---
 
 <details>
