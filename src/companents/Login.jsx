@@ -15,16 +15,13 @@ function Login() {
   })
   
   return(
-    <form onSubmit={authorization.onSubmit()}>
+    <form onSubmit={authorization.onSubmit((values) => console.log(values))}>
       <TextInput
-        withAsterisk
-        label="Имя"
-        placeholder="Иван"
+        label="Ваш ник"
         key={authorization.key('name')}
         {...authorization.getInputProps('name')}
       />
       <TextInput
-        withAsterisk
         label="Пароль"
         type="password"
         key={authorization.key('password')}

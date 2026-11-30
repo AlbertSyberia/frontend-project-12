@@ -1,14 +1,21 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import Login from './Login';
-//import NotFound from './NotFound';
+import { MantineProvider } from '@mantine/core';
+
+import Login from './companents/Login';
+import NotFound from './companents/NotFound';
+import MainPage from './companents/MainPage';
 
 const App = () => {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="login" element={<Login />} />
-      </Routes>
-    </BrowserRouter>
+    <MantineProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<MainPage />} />
+          <Route path="login" element={<Login />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </BrowserRouter>
+    </MantineProvider>
   );
 };
 
