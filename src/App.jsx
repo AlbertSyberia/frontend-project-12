@@ -1,9 +1,9 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { MantineProvider } from '@mantine/core';
 
-import Login from './companents/Login';
-import NotFound from './companents/NotFound';
-import MainPage from './companents/MainPage';
+import Login from './components/Login';
+import NotFound from './components/NotFound';
+import MainPage from './components/MainPage';
 
 const App = () => {
   return (
