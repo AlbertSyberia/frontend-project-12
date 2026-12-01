@@ -1,7 +1,8 @@
 import { useForm } from '@mantine/form';
 import { TextInput, Button, Group } from '@mantine/core';
+import { sendingLogin } from '../api/auth'
 
-function Login() {
+function LoginForm() {
   const authorization = useForm({
     mode: 'uncontrolled',
     initialValues: {
@@ -15,7 +16,7 @@ function Login() {
   })
   
   return(
-    <form onSubmit={authorization.onSubmit((values) => console.log(values))}>
+    <form onSubmit={authorization.onSubmit((values) => sendingLogin(values))}>
       <TextInput
         label="Ваш ник"
         key={authorization.key('name')}
@@ -34,4 +35,4 @@ function Login() {
   )
 }
 
-export default Login;
+export default LoginForm;
