@@ -1,13 +1,13 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter } from 'react-router-dom';
 import { MantineProvider } from '@mantine/core';
 
-import AppRoach from './app/routes';
+import ChatNavigate from './app/routes';
 
 const App = () => {
   return (
     <MantineProvider>
       <BrowserRouter>
-          <AppRoach />
+          <ChatNavigate />
       </BrowserRouter>
     </MantineProvider>
   );
