@@ -20,13 +20,20 @@ function LoginForm() {
   })
   
   return(
+    <div>
     <form
       onSubmit={authorization.onSubmit(async (values) => {
         try {
           await sendingAuth(values)
+          authorization.reset()
           navigate('/')
-        } catch {
-          authorization.setErrors({ password: 'Неверный логин или пароль' })
+        } catch (error) {
+          if (error.status === 401 || error.status === 400) {
+            authorization.setFieldError('password', 'Неверные имя пользователя или пароль')
+          } else {
+            console.error(error)
+            authorization.setFieldError('password', 'Ошибка сети, попробуйте позже')
+          }
         }
       })}
     >
@@ -41,10 +48,12 @@ function LoginForm() {
         key={authorization.key('password')}
         {...authorization.getInputProps('password')}
       />
-      <Group mt="md">
-        <Button type="submit">Войти</Button>
+
+      <Group justify="flex-end" mt="md">
+        <Button type="submit" loading={authorization.submitting}>Войти</Button>
       </Group>
     </form>
+    </div>
   )
 }
 

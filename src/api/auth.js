@@ -7,8 +7,8 @@ export async function sendingAuth(authData) {
   return { token, username };
 }
 
-export function logout() {
-  useAuthStore.getState().endSession();
+export async function logout() {
+    useAuthStore.getState().endSession();
 }
 
 export function isAuthorized() {

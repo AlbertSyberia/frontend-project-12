@@ -10,10 +10,19 @@ const request = async (method, path, { token, body } = {}) => {
     },
     ...(body ? { body: JSON.stringify(body) } : {}),
   });
-  if (!response.ok) {
-    throw new Error(`HTTP ${response.status}`);
+  const text = await response.text();
+  let data = null;
+  if (text) {
+    try { data = JSON.parse(text); } catch {null}
   }
-  return response.json();
+
+  if (!response.ok) {
+    const error = new Error(data?.detail ?? `HTTP ${response.status}`);
+    error.status = response.status;
+    throw error;
+  }
+
+  return data;
 };
 
 export default request;
