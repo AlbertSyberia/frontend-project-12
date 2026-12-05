@@ -18,6 +18,9 @@
   },
   "private": true,
   "type": "module",
+  "overrides": {
+    "ws": "^8.23.0"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -28,6 +31,7 @@
     "@hexlet/chat-server": "^3.0.0",
     "@mantine/core": "^9.8.3",
     "@mantine/form": "^9.8.3",
+    "@tanstack/react-query": "^5.108.5",
     "lorem-ipsum": "^3.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

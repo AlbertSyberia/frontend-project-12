@@ -1,16 +1,17 @@
-import { useAuthStore } from '../store/authStore';
+import { useAuthStore } from '../store/useAuthStore';
+import { useNavigate } from 'react-router-dom';
 import { logout } from '../api/auth';
+import { Button } from '@mantine/core';
 
 const ChatHeader = () => {
   const token = useAuthStore((state) => state.token);
+  const navigate = useNavigate();
 
   return (
-    <div>
-      <h1>Обучающий чат</h1>
+    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #ddd' }}>
+      <h2>Обучающий чат</h2>
       {token && (
-        <button type="button" onClick={logout}>
-          Выйти
-        </button>
+        <Button type="submit" onClick={() => logout(navigate)}>Выйти</Button>
       )}
     </div>
   );

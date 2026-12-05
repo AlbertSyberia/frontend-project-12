@@ -11,8 +11,8 @@ export const useAuthStore = create(
             endSession: () => set({token: null, username: null })
         }),
         {
-          name: 'auth',
-          partialize: (state) => ({ token: state.token, username: state.username }),
+            name: 'auth',
+            partialize: (state) => ({ token: state.token, username: state.username }),
         },
     ),
 );

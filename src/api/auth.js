@@ -1,14 +1,18 @@
 import request from './request';
-import { useAuthStore } from '../store/authStore';
+import { useAuthStore } from '../store/useAuthStore';
+import { getSocket, disconnectSocket } from '../socket'
 
 export async function sendingAuth(authData) {
   const { token, username } = await request('POST', '/login', { body: authData });
-  useAuthStore.getState().setAuth({ token, username })
+  useAuthStore.getState().setAuth({ token, username });
+  getSocket();
   return { token, username };
 }
 
-export async function logout() {
-    useAuthStore.getState().endSession();
+export async function logout(navigate) {
+  disconnectSocket()
+  useAuthStore.getState().endSession();
+  navigate('/login');
 }
 
 export function isAuthorized() {

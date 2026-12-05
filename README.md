@@ -11,18 +11,30 @@
 ## Стек
 
 - JavaScript
+- React
 
 ## Установка
-
-<!-- Опишите установку: клонирование, зависимости, переменные окружения -->
 
 ```bash
 git clone https://github.com/AlbertSyberia/frontend-project-12.git
 cd frontend-project-12
+make install
 ```
 
 ## Использование
-[Посмотреть можно здесь](https://frontend-project-12-t98v.onrender.com/)
+для запуска чата необходимо запустить локальный сервер 
+
+```bash
+make start
+```
+в другом терменале перейти снова в проект и запустить
+
+```bash
+cd frontend-project-12
+make vite
+```
+
+Посмотреть можно здесь:https://frontend-project-12-t98v.onrender.com/
 ---
 
 <details>

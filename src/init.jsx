@@ -1,8 +1,13 @@
+import { QueryClientProvider } from '@tanstack/react-query';
 import App from "./App.jsx";
+import { queryClient } from './queryClient';
 
-const init = async (socket) => {
-  // здесь появятся экземпляр i18n, клиент запросов и хранилища
-  return <App />;
+const init = async () => {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <App />
+    </QueryClientProvider>
+)
 };
 
 export default init;

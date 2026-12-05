@@ -20,7 +20,8 @@ function LoginForm() {
   })
   
   return(
-    <div>
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100vh'}}>
+    <h1>Вход</h1>
     <form
       onSubmit={authorization.onSubmit(async (values) => {
         try {
@@ -49,7 +50,7 @@ function LoginForm() {
         {...authorization.getInputProps('password')}
       />
 
-      <Group justify="flex-end" mt="md">
+      <Group justify="center" mt="md">
         <Button type="submit" loading={authorization.submitting}>Войти</Button>
       </Group>
     </form>

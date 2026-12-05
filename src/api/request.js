@@ -1,4 +1,4 @@
-import { useAuthStore } from '../store/authStore';
+import { useAuthStore } from '../store/useAuthStore';
 
 const request = async (method, path, { token, body } = {}) => {
     const storedToken = token ?? useAuthStore.getState().token
