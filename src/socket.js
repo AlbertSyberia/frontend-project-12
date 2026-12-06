@@ -6,14 +6,14 @@ let socket = null;
 export function getSocket() {
   const token = useAuthStore.getState().token;
 
-  if (!socket && token) {
-    socket = io('/', { auth: { token } });
+  if (!socket) {
+    socket = token ? io('/', { auth: { token } }) : null;
   }
 
   return socket;
 }
 
-export function disconnectSocket() {
+export function resetSocket() {
   if (socket) {
     socket.disconnect();
     socket = null;

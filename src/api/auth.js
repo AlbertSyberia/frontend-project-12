@@ -1,6 +1,6 @@
 import request from './request';
 import { useAuthStore } from '../store/useAuthStore';
-import { getSocket, disconnectSocket } from '../socket'
+import { getSocket, resetSocket  } from '../socket'
 
 export async function sendingAuth(authData) {
   const { token, username } = await request('POST', '/login', { body: authData });
@@ -9,8 +9,19 @@ export async function sendingAuth(authData) {
   return { token, username };
 }
 
+export async function sendingRegistration(registrationData) {
+  const { token, username } = await request('POST', '/signup', {
+    body: { username: registrationData.username, password: registrationData.password }
+  })
+  if (!token) {
+    throw new Error('Registration failed: no token received');
+  }
+  useAuthStore.getState().setAuth({ token, username });
+  return { token, username };
+}
+
 export async function logout(navigate) {
-  disconnectSocket()
+  resetSocket()
   useAuthStore.getState().endSession();
   navigate('/login');
 }
