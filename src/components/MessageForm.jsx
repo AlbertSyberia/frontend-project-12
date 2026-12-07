@@ -30,7 +30,7 @@ const MessageForm = ({ channelId, onSubmit, isPending, isError }) => {
           disabled={isPending}
           style={{ flex: 1 }}
         />
-        <Button type="submit" loading={isPending}>
+        <Button type="submit" style={{cursor: 'pointer'}} loading={isPending}>
           Отправить
         </Button>
       </Group>

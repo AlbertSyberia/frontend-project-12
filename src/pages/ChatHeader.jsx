@@ -11,7 +11,7 @@ const ChatHeader = () => {
     <div style={{ display: 'flex', padding: '0vh 5vh', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #ddd' }}>
       <h2>Обучающий чат</h2>
       {token && (
-        <Button type="submit" onClick={() => logout(navigate)}>Выйти</Button>
+        <Button type="submit" style={{cursor: 'pointer'}} onClick={() => logout(navigate)}>Выйти</Button>
       )}
     </div>
   );

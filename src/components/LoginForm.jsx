@@ -24,7 +24,7 @@ function LoginForm() {
   if (authorized) return <Navigate to="/" />;
   
   return(
-    <Box style={{padding: '10vh 60vh'}}>
+    <Box style={{  height: '100%', width: '100%', padding: '5vh 30vh', borderRadius: '10px' }}>
     <div style={{ border: '2px solid #ddd', padding: '8px'}}>
       <form
         style={{display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',}}
