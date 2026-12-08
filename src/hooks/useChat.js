@@ -1,6 +1,6 @@
 
 import { useQuery } from '@tanstack/react-query';
-import getChannels from '../api/channels';
+import { getChannels } from '../api/channels';
 import { getMessages } from '../api/messages';
 
 export const useChannels = (enabled) => useQuery({
