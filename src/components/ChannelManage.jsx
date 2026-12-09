@@ -4,7 +4,7 @@ function ChannelManage({ onDelete, onRename }) {
   return (
     <Menu>
       <Menu.Target>
-        <Button variant="subtle" p={4}>⚙️</Button>
+        <Button variant="subtle" p={4}>&#8744;</Button>
       </Menu.Target>
       <Menu.Dropdown>
         <Menu.Item onClick={onDelete}>Удалить</Menu.Item>
