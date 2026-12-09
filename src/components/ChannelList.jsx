@@ -6,8 +6,8 @@ const ChannelList = ({ channels, activeChannelId, onSelect, onDelete, onRename }
   const dialogRef = useRef(null);
 
   return (
-    <aside className="channel-list" style={{ backgroundColor: '#f8f9fa', width: '20%', borderRight: '1px solid #ddd', padding: '20px', borderTopLeftRadius: '10px', borderBottomLeftRadius: '10px' }}>
-      <div style={{ marginTop: 0, display: 'flex', justifyContent: 'space-between' }}>
+    <aside className="channel-list">
+      <div className="channel-list-header">
         <h3 style={{ marginTop: 0 }}>Каналы</h3>
         <span style={{ marginTop: 0, cursor: 'pointer' }} onClick={() => dialogRef.current?.showModal()} p={4}>⊞</span>
       </div>

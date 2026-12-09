@@ -25,8 +25,8 @@ function RegistrationForm () {
     if (authorized) return <Navigate to="/" />;
 
     return(
-        <Box style={{padding: '10vh 60vh'}}>
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '70vh', width: '100vh', border: '2px solid #ddd', padding: '8px'}}>
+        <Box className="auth-page">
+        <div className="auth-card registration-card">
             <h1>Регистрация</h1>
             <form onSubmit={formRegistration.onSubmit(async (values) => sendingRegistration(values))}>
 

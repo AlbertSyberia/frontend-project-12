@@ -1,7 +1,6 @@
 const MessageList = ({ messages }) => (
-  <div className="messages" style={{padding: '20px'}}>
-    <div style={{ backgroundColor: '#f8f9fa',}}></div>
-    <div style={{  width: '160vh', height:' 60vh', overflow: 'auto'}}>
+  <div className="messages">
+    <div className="message-scroll">
     {messages.map((message) => (
         <p key={message.id}>{`${message.username}: ${message.body}`}</p>
     ))}

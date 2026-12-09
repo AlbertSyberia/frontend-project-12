@@ -24,8 +24,8 @@ function LoginForm() {
   if (authorized) return <Navigate to="/" />;
   
   return(
-    <Box style={{  height: '100%', width: '100%', padding: '5vh 30vh', borderRadius: '10px' }}>
-    <div style={{ border: '2px solid #ddd', padding: '8px'}}>
+    <Box className="auth-page">
+    <div className="auth-card">
       <form
         style={{display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',}}
         onSubmit={authorization.onSubmit(async (values) => {

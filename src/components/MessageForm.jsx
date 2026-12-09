@@ -20,23 +20,23 @@ const MessageForm = ({ channelId, onSubmit, isPending, isError }) => {
   });
 
   return (
-    <Box style={{ display: 'flex', width: '100vh', position: 'absolute', bottom: '0', padding: '4vh 5vh' }}>
-    <form onSubmit={handleSubmit}>
-      <Group align="flex-end" gap="sm">
-        <TextInput
-          key={form.key('text')}
-          {...form.getInputProps('text')}
-          placeholder="Введите сообщение"
-          disabled={isPending}
-          style={{ flex: 1 }}
-        />
-        <Button type="submit" style={{cursor: 'pointer'}} loading={isPending}>
-          Отправить
-        </Button>
-      </Group>
+    <div className="message-form-container">
+      <form className="message-form" onSubmit={handleSubmit}>
+        <Group className="message-form-group" align="flex-end" gap="sm">
+          <TextInput
+            key={form.key('text')}
+            {...form.getInputProps('text')}
+            placeholder="Введите сообщение"
+            disabled={isPending}
+            style={{ flex: 1 }}
+          />
+          <Button type="submit" style={{cursor: 'pointer'}} loading={isPending}>
+            Отправить
+          </Button>
+        </Group>
         {isError && <div>Message not sent. Check network connection.</div>}
-    </form>
-    </Box>
+      </form>
+    </div>
   );
 };
 

@@ -1,0 +1,205 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+.app-header {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px clamp(16px, 5vw, 64px);
+  border-bottom: 1px solid #ddd;
+}
+
+.app-header h2 {
+  margin: 0;
+  font-size: clamp(18px, 3vw, 24px);
+}
+
+.chat-page {
+  width: 100%;
+  height: calc(100vh - 64px);
+  min-height: 420px;
+  display: flex;
+  padding: clamp(8px, 2vh, 24px) clamp(8px, 8vw, 120px);
+  border-radius: 10px;
+}
+
+.chat-layout {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.channel-list {
+  flex: 0 1 clamp(160px, 20%, 280px);
+  min-width: 120px;
+  overflow-y: auto;
+  padding: clamp(8px, 1.5vw, 20px);
+  background: #f8f9fa;
+  border-right: 1px solid #ddd;
+  border-radius: 10px 0 0 10px;
+}
+
+.channel-list-header {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.channel-list-header h3 {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.channel-list ul {
+  margin: 8px 0 0;
+  padding-left: clamp(8px, 2vw, 24px);
+  list-style-type: "#";
+}
+
+.channel-list li {
+  min-width: 0;
+  gap: 4px;
+  word-break: break-word;
+}
+
+.channel-list li > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.chat-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.chat-content {
+  width: 100%;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  padding-bottom: 92px;
+}
+
+.messages {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  padding: clamp(8px, 1.5vw, 20px);
+}
+
+.message-scroll {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.message-scroll p {
+  margin: 0 0 10px;
+}
+
+.message-form-container {
+  width: 100%;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 12px clamp(8px, 4vw, 60px) 16px;
+  background: #fff;
+}
+
+.message-form,
+.message-form-group {
+  width: 100%;
+}
+
+.message-form-group {
+  flex-wrap: wrap;
+}
+
+.message-form-group .mantine-TextInput-root {
+  min-width: min(160px, 100%);
+  flex: 1 1 240px;
+}
+
+.auth-page {
+  width: 100%;
+  min-height: calc(100vh - 64px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 5vw, 64px);
+}
+
+.auth-card {
+  width: min(420px, 100%);
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  padding: clamp(8px, 3vw, 32px);
+}
+
+.registration-card {
+  width: min(520px, 100%);
+  min-height: 0;
+}
+
+.auth-card form {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.auth-card h1 {
+  text-align: center;
+  margin-top: 0;
+}
+
+.auth-card footer {
+  margin: clamp(16px, 4vh, 48px) 0 0;
+  padding-top: 16px;
+  border-top: 1px solid #ddd;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+
+dialog {
+  width: min(420px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 16px;
+}

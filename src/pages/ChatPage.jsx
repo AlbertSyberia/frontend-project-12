@@ -43,29 +43,27 @@ const ChatPage = () => {
   if (isError) return <div>Не удалось загрузить каналы</div>;
 
   return (
-    <div style={{ display: 'flex', height: '80vh', width: '100%', padding: '2vh 10vh', borderRadius: '10px' }}>
-      <div className="chat-layout" style={{ display: 'flex', width: '100%', border: '2px solid #ddd', borderRadius: '10px' }}>
+    <div className="chat-page">
+      <div className="chat-layout">
         <ChannelList channels={channels} activeChannelId={activeChannelId} onSelect={setActiveChannel} />
-        <main style={{ position: 'relative' }}>
+        <main className="chat-main" style={{ position: 'relative' }}>
           {activeChannelId ? (
             messagesPending ? (
               <Loader />
             ) : messagesError ? (
               <div>Не удалось загрузить сообщения</div>
             ) : (
-              <div>
-                <div className="chat">
+              <>
+                <div className="chat-content">
                   <MessageList messages={messages} />
                 </div>
-                <div>
-                  <MessageForm
-                    channelId={activeChannelId}
-                    onSubmit={sendMessage.mutateAsync}
-                    isPending={sendMessage.isPending}
-                    isError={sendMessage.isError}
-                  />
-                </div>
-              </div>
+                <MessageForm
+                  channelId={activeChannelId}
+                  onSubmit={sendMessage.mutateAsync}
+                  isPending={sendMessage.isPending}
+                  isError={sendMessage.isError}
+                />
+              </>
             )
           ) : (
             <div></div>

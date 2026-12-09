@@ -8,7 +8,7 @@ const ChatHeader = () => {
   const navigate = useNavigate();
 
   return (
-    <div style={{ display: 'flex', padding: '0vh 5vh', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #ddd' }}>
+    <div className="app-header">
       <h2>Обучающий чат</h2>
       {token && (
         <Button type="submit" style={{cursor: 'pointer'}} onClick={() => logout(navigate)}>Выйти</Button>
