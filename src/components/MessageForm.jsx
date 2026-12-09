@@ -1,5 +1,5 @@
 import { useForm } from '@mantine/form';
-import { Button, TextInput, Group, Box} from '@mantine/core';
+import { Button, TextInput, Group } from '@mantine/core';
 
 const MessageForm = ({ channelId, onSubmit, isPending, isError }) => {
   const form = useForm({

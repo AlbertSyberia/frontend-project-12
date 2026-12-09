@@ -73,13 +73,17 @@ body,
 .channel-list ul {
   margin: 8px 0 0;
   padding-left: clamp(8px, 2vw, 24px);
-  list-style-type: "#";
+  list-style-type: none;
 }
 
 .channel-list li {
   min-width: 0;
   gap: 4px;
-  word-break: break-word;
+  padding: 8px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .channel-list li > span {
@@ -88,6 +92,7 @@ body,
 }
 
 .chat-main {
+  position: 'relative';
   flex: 1 1 auto;
   min-width: 0;
   min-height: 0;
@@ -127,6 +132,7 @@ body,
 
 .message-scroll p {
   margin: 0 0 10px;
+  overflow-wrap: anywhere;
 }
 
 .message-form-container {

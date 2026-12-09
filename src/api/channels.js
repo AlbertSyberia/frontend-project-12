@@ -19,7 +19,20 @@ export async function createChannel (nameChannel) {
     return responses
 }
 
-//GET /channels — получить список каналов
-//POST /channels — создать канал
-//PATCH /channels/:id — переименовать
-//DELETE /channels/:id — удалить
+export async function renameChannel (id, nameChannel) {
+    const token = useAuthStore.getState().token
+    if(!token) {
+        throw new Error('Не выполнен вход в систему')
+    }
+    const responses = await request('PATCH', `/channels/${id}`, { token, body: { name: nameChannel.name },})
+    return responses
+}
+
+export async function deleteChannel (id) {
+    const token = useAuthStore.getState().token
+    if(!token) {
+        throw new Error('Не выполнен вход в систему')
+    }
+    const responses = await request('DELETE', `/channels/${id}`, { token })
+    return responses
+}

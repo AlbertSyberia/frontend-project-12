@@ -1,42 +1,67 @@
-import { useEffect } from 'react';
+import { useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
-import { createMessage } from '../api/messages';
 import { isAuthorized } from '../api/auth';
-import { Loader } from '../components/Loader';
+import { deleteChannel, renameChannel } from '../api/channels';
+import { useChannels } from '../hooks/useChat';
 import { useChatStore } from '../store/useChatStore';
-import { useChannels, useMessages } from '../hooks/useChat';
+import { useAutoSelectChannel } from '../hooks/useAutoSelectChannel';
+import { Loader } from '../components/Loader';
 import ChannelList from '../components/ChannelList';
-import MessageList from '../components/MessageList';
-import MessageForm from '../components/MessageForm';
+import { ChatMessagesPanel } from '../components/ChatMessagesPanel';
+import { DeleteChannelModal } from '../components/DeleteChannelModal';
+import { RenameChannelModal } from '../components/RenameChannelModal';
 
 const ChatPage = () => {
   const authorized = isAuthorized();
-  const activeChannelId = useChatStore((s) => s.activeChannelId);
   const setActiveChannel = useChatStore((s) => s.setActiveChannel);
   const queryClient = useQueryClient();
 
-  const { isPending, isError, data: channels } = useChannels(authorized);
-  const {
-    data: messages,
-    isPending: messagesPending,
-    isError: messagesError,
-  } = useMessages(activeChannelId, authorized);
+  const [deleteId, setDeleteId] = useState(null);
+  const [renameId, setRenameId] = useState(null);
 
-  const sendMessage = useMutation({
-    mutationFn: createMessage,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['messages', activeChannelId] });
+  const { isPending, isError, data: channels } = useChannels(authorized);
+  const activeChannelId = useAutoSelectChannel(channels);
+
+  const removeChannel = useMutation({
+    mutationFn: deleteChannel,
+    onSuccess: async (_, removedId) => {
+      queryClient.removeQueries({ queryKey: ['messages', removedId] });
+
+      if (String(activeChannelId) === String(removedId)) {
+        const remainingChannels = channels.filter((channel) => channel.id !== removedId);
+        const defaultChannel = remainingChannels.find(
+          (channel) => channel.name.toLowerCase() === 'general'
+        );
+        setActiveChannel(defaultChannel?.id ?? remainingChannels[0]?.id ?? null);
+      }
+
+      await queryClient.invalidateQueries({ queryKey: ['channels'] });
+      setDeleteId(null);
     },
   });
 
-  useEffect(() => {
-    if (!activeChannelId && channels?.length) {
-      const generalChannel = channels.find((channel) => channel.name.toLowerCase() === 'general');
-      setActiveChannel(generalChannel?.id ?? channels[0].id);
-    }
-  }, [channels, activeChannelId, setActiveChannel]);
+  const patchChannel = useMutation({
+    mutationFn: ({ id, name }) => renameChannel(id, { name }),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['channels'] });
+      setRenameId(null);
+    },
+  });
+
+  const deleteTarget = channels?.find((c) => c.id === deleteId);
+  const renameTarget = channels?.find((c) => c.id === renameId);
+
+  const openDeleteModal = (id) => {
+    removeChannel.reset();
+    setDeleteId(id);
+  };
+
+  const openRenameModal = (id) => {
+    patchChannel.reset();
+    setRenameId(id);
+  };
 
   if (!authorized) return <Navigate to="/login" />;
   if (isPending) return <Loader />;
@@ -45,31 +70,42 @@ const ChatPage = () => {
   return (
     <div className="chat-page">
       <div className="chat-layout">
-        <ChannelList channels={channels} activeChannelId={activeChannelId} onSelect={setActiveChannel} />
-        <main className="chat-main" style={{ position: 'relative' }}>
+        <ChannelList
+          channels={channels}
+          activeChannelId={activeChannelId}
+          onSelect={setActiveChannel}
+          onDelete={openDeleteModal}
+          onRename={openRenameModal}
+          isManaging={removeChannel.isPending || patchChannel.isPending}
+        />
+        <main className="chat-main">
           {activeChannelId ? (
-            messagesPending ? (
-              <Loader />
-            ) : messagesError ? (
-              <div>Не удалось загрузить сообщения</div>
-            ) : (
-              <>
-                <div className="chat-content">
-                  <MessageList messages={messages} />
-                </div>
-                <MessageForm
-                  channelId={activeChannelId}
-                  onSubmit={sendMessage.mutateAsync}
-                  isPending={sendMessage.isPending}
-                  isError={sendMessage.isError}
-                />
-              </>
-            )
+            <ChatMessagesPanel channelId={activeChannelId} authorized={authorized} />
           ) : (
             <div></div>
           )}
         </main>
       </div>
+
+      <DeleteChannelModal
+        channel={deleteTarget}
+        opened={Boolean(deleteId)}
+        onClose={() => setDeleteId(null)}
+        onConfirm={() => removeChannel.mutate(deleteId)}
+        isPending={removeChannel.isPending}
+        isError={removeChannel.isError}
+      />
+
+      <RenameChannelModal
+        key={renameId ?? 'closed'}
+        channel={renameTarget}
+        opened={Boolean(renameId)}
+        onClose={() => setRenameId(null)}
+        onSubmit={(name) => patchChannel.mutate({ id: renameId, name })}
+        isPending={patchChannel.isPending}
+        isError={patchChannel.isError}
+        channels={channels}
+      />
     </div>
   );
 };
