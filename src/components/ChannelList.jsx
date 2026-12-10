@@ -17,11 +17,11 @@ const ChannelList = ({ channels, activeChannelId, onSelect, onDelete, onRename, 
     <aside className="channel-list">
       <div className="channel-list-header">
         <h3 style={{ marginTop: 0 }}>Каналы</h3>
-        <button
+        <button 
+          className ="control-btn"
           type="button"
           aria-label="Добавить канал"
           disabled={isManaging}
-          style={{ marginTop: 0, cursor: 'pointer' }}
           onClick={openNewChannelDialog}
         >
           ⊞

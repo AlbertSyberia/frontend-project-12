@@ -30,8 +30,8 @@ const MessageForm = ({ channelId, onSubmit, isPending, isError }) => {
             disabled={isPending}
             style={{ flex: 1 }}
           />
-          <Button type="submit" style={{cursor: 'pointer'}} loading={isPending}>
-            Отправить
+          <Button type="submit" style={{cursor: 'pointer', position: 'absolute', right: 0}} loading={isPending}>
+            &gt;
           </Button>
         </Group>
         {isError && <div>Message not sent. Check network connection.</div>}

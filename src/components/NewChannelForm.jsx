@@ -83,9 +83,9 @@ function NewChannelForm({ onClose }) {
                 <span>Добавить канал</span>
                 <button
                     type="button"
+                    className ="control-btn"
                     aria-label="Закрыть"
                     disabled={isPending}
-                    style={{ cursor: 'pointer' }}
                     onClick={handleCancel}
                 >
                     &#10006;

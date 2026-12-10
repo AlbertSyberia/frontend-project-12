@@ -210,6 +210,13 @@ dialog {
   padding: 16px;
 }
 
+.control-btn {
+  margin-top: 0;
+  cursor: pointer;
+  border: none;
+  background-color: #f8f9fa;
+}
+
 .not-found {
   display: flex;
   flex-direction: column;

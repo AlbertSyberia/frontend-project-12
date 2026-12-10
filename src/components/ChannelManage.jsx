@@ -5,8 +5,8 @@ function ChannelManage({ onDelete, onRename, disabled }) {
     <Menu>
       <Menu.Target>
         <Button
+          className ="control-btn"
           variant="subtle"
-          p={4}
           disabled={disabled}
           onClick={(e) => e.stopPropagation()}
         >
