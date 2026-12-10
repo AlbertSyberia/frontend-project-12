@@ -1,9 +1,6 @@
 import { useState } from 'react';
 import { Navigate } from 'react-router-dom';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-
 import { isAuthorized } from '../api/auth';
-import { deleteChannel, renameChannel } from '../api/channels';
 import { useChannels } from '../hooks/useChat';
 import { useChatStore } from '../store/useChatStore';
 import { useAutoSelectChannel } from '../hooks/useAutoSelectChannel';
@@ -12,42 +9,23 @@ import ChannelList from '../components/ChannelList';
 import { ChatMessagesPanel } from '../components/ChatMessagesPanel';
 import { DeleteChannelModal } from '../components/DeleteChannelModal';
 import { RenameChannelModal } from '../components/RenameChannelModal';
+import { useChannelMutations } from '../hooks/useChannelMutations';
 
 const ChatPage = () => {
   const authorized = isAuthorized();
   const setActiveChannel = useChatStore((s) => s.setActiveChannel);
-  const queryClient = useQueryClient();
-
   const [deleteId, setDeleteId] = useState(null);
   const [renameId, setRenameId] = useState(null);
 
   const { isPending, isError, data: channels } = useChannels(authorized);
   const activeChannelId = useAutoSelectChannel(channels);
 
-  const removeChannel = useMutation({
-    mutationFn: deleteChannel,
-    onSuccess: async (_, removedId) => {
-      queryClient.removeQueries({ queryKey: ['messages', removedId] });
-
-      if (String(activeChannelId) === String(removedId)) {
-        const remainingChannels = channels.filter((channel) => channel.id !== removedId);
-        const defaultChannel = remainingChannels.find(
-          (channel) => channel.name.toLowerCase() === 'general'
-        );
-        setActiveChannel(defaultChannel?.id ?? remainingChannels[0]?.id ?? null);
-      }
-
-      await queryClient.invalidateQueries({ queryKey: ['channels'] });
-      setDeleteId(null);
-    },
-  });
-
-  const patchChannel = useMutation({
-    mutationFn: ({ id, name }) => renameChannel(id, { name }),
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ['channels'] });
-      setRenameId(null);
-    },
+  const { removeChannel, patchChannel } = useChannelMutations({
+    channels: channels ?? [],
+    activeChannelId,
+    setActiveChannel,
+    setDeleteId,
+    setRenameId,
   });
 
   const deleteTarget = channels?.find((c) => c.id === deleteId);

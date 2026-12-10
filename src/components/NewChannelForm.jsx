@@ -1,5 +1,5 @@
-import { useRef, useEffect, useState } from 'react';
-import { useForm, hasLength, isNotEmpty } from '@mantine/form';
+import { useState } from 'react';
+import { useForm } from '@mantine/form';
 import { Button, TextInput, Group, Box } from '@mantine/core';
 import { useQueryClient } from '@tanstack/react-query';
 
@@ -7,6 +7,7 @@ import { useChannels } from '../hooks/useChat';
 import { isAuthorized } from '../api/auth';
 import { createChannel } from '../api/channels';
 import { useChatStore } from '../store/useChatStore';
+import { validateChannelName } from '../utils/channelValidation';
 
 function NewChannelForm({ onClose }) {
     const authorized = isAuthorized();
@@ -15,40 +16,13 @@ function NewChannelForm({ onClose }) {
     const setActiveChannel = useChatStore((state) => state.setActiveChannel);
     const [isPending, setIsPending] = useState(false);
 
-    const channelsRef = useRef(null);
-
-    useEffect(() => {
-        channelsRef.current = channels;
-    }, [channels]);
-
     const newChannel = useForm({
         mode: 'uncontrolled',
         initialValues: {
             nameChannel: '',
         },
         validate: {
-            nameChannel: (value) => {
-                const trimmed = value?.trim() ?? '';
-
-                const notEmptyError = isNotEmpty('Введите название канала')(trimmed);
-                if (notEmptyError) return notEmptyError;
-
-                const lengthError = hasLength(
-                    { min: 3, max: 20 },
-                    'Имя канала должно быть от 3 до 20 символов'
-                )(trimmed);
-                if (lengthError) return lengthError;
-
-                const channels = channelsRef.current;
-                if (channels == null) return null;
-
-                const duplicate = channels.some(
-                    (channel) => channel.name.trim().toLowerCase() === trimmed.toLowerCase()
-                );
-                return duplicate
-                    ? 'Канал с таким названием уже существует'
-                    : null;
-            },
+            nameChannel: validateChannelName(channels),
         },
     });
 

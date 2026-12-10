@@ -82,6 +82,11 @@ function RegistrationForm() {
               Зарегистрироваться
             </Button>
           </Group>
+          {submitError && (
+            <Alert color="red" mt="md">
+              {submitError}
+            </Alert>
+          )}
         </form>
       </div>
     </Box>

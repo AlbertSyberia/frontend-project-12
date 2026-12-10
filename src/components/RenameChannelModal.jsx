@@ -1,5 +1,6 @@
-import { useForm, hasLength, isNotEmpty } from '@mantine/form';
+import { useForm } from '@mantine/form';
 import { Button, Group, Modal, Text, TextInput } from '@mantine/core';
+import { validateChannelName } from '../utils/channelValidation';
 
 export const RenameChannelModal = ({
   channel,
@@ -14,23 +15,7 @@ export const RenameChannelModal = ({
     mode: 'controlled',
     initialValues: { name: channel?.name ?? '' },
     validate: {
-      name: (value) => {
-        const trimmed = value.trim();
-        const emptyError = isNotEmpty('Введите название канала')(trimmed);
-        if (emptyError) return emptyError;
-
-        const lengthError = hasLength(
-          { min: 3, max: 20 },
-          'Имя канала должно быть от 3 до 20 символов'
-        )(trimmed);
-        if (lengthError) return lengthError;
-
-        const duplicate = channels.some(
-          (item) => item.id !== channel?.id
-            && item.name.trim().toLowerCase() === trimmed.toLowerCase()
-        );
-        return duplicate ? 'Канал с таким названием уже существует' : null;
-      },
+      name: validateChannelName(channels, channel?.id),
     },
   });
 
