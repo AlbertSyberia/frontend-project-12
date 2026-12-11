@@ -1,6 +1,17 @@
 import { Button, Group, Modal, Text } from '@mantine/core';
+import { useTranslation } from 'react-i18next';
 
-export const DeleteChannelModal = ({ channel, opened, onClose, onConfirm, isPending, isError }) => (
+export const DeleteChannelModal = ({
+  opened, 
+  onClose, 
+  onConfirm, 
+  isPending, 
+  isError 
+}) => {
+
+  const { t } = useTranslation();
+
+  return (
   <Modal
     opened={opened}
     onClose={() => {
@@ -8,14 +19,15 @@ export const DeleteChannelModal = ({ channel, opened, onClose, onConfirm, isPend
     }}
     closeOnClickOutside={!isPending}
     closeOnEscape={!isPending}
-    title="Удалить канал?"
+    title={t('chatPage.titleDel')}
     centered
   >
-    <Text mb="md">Канал «{channel?.name}» будет удалён безвозвратно.</Text>
-    {isError && <Text c="red" size="sm" mb="md">Не удалось удалить канал</Text>}
+    <Text mb="md">{t('common.assure')}</Text>
+    {isError && <Text c="red" size="sm" mb="md">{t('errors.errDelChannel')}</Text>}
     <Group justify="flex-end">
-      <Button variant="default" onClick={onClose} disabled={isPending}>Отмена</Button>
-      <Button color="red" onClick={onConfirm} loading={isPending} disabled={isPending}>Удалить</Button>
+      <Button variant="default" onClick={onClose} disabled={isPending}>{t('common.cancel')}</Button>
+      <Button color="red" onClick={onConfirm} loading={isPending} disabled={isPending}>{t('chatPage.delete')}</Button>
     </Group>
   </Modal>
 );
+}

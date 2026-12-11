@@ -1,6 +1,8 @@
 import { Menu, Button } from '@mantine/core';
+import { useTranslation } from 'react-i18next';
 
 function ChannelManage({ onDelete, onRename, disabled }) {
+  const { t } = useTranslation();
   return (
     <Menu>
       <Menu.Target>
@@ -14,8 +16,8 @@ function ChannelManage({ onDelete, onRename, disabled }) {
         </Button>
       </Menu.Target>
       <Menu.Dropdown>
-        <Menu.Item onClick={onDelete} disabled={disabled}>Удалить</Menu.Item>
-        <Menu.Item onClick={onRename} disabled={disabled}>Переименовать</Menu.Item>
+        <Menu.Item onClick={onDelete} disabled={disabled}>{t('chatPage.delete')}</Menu.Item>
+        <Menu.Item onClick={onRename} disabled={disabled}>{t('chatPage.rename')}</Menu.Item>
       </Menu.Dropdown>
     </Menu>
   );

@@ -10,29 +10,22 @@ export async function sendingAuth(authData) {
 }
 
 export async function sendingRegistration(registrationData) {
-  try {
-    const { token, username } = await request('POST', '/signup', {
-      body: {
-        username: registrationData.username,
-        password: registrationData.password,
-      },
-    });
+  const { token, username } = await request('POST', '/signup', {
+    body: {
+      username: registrationData.username,
+      password: registrationData.password,
+    },
+  });
 
-    if (!token) {
-      throw new Error('Ошибка регистрации: отсутствует токен');
-    }
-
-    useAuthStore.getState().setAuth({ token, username });
-    getSocket();
-    return { token, username };
-  } catch (e) {
-    if (e.status === 409) {
-      const err = new Error('Пользователь с таким логином уже существует');
-      err.status = 409;
-      throw err;
-    }
-    throw e;
+  if (!token) {
+    const error = new Error('Missing authentication token in signup response');
+    error.code = 'MISSING_AUTH_TOKEN';
+    throw error;
   }
+
+  useAuthStore.getState().setAuth({ token, username });
+  getSocket();
+  return { token, username };
 }
 
 export async function logout(navigate) {

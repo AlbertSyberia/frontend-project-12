@@ -4,9 +4,11 @@ import { useForm } from '@mantine/form';
 import { TextInput, PasswordInput, Button, Group, Box,Alert } from '@mantine/core';
 import { sendingRegistration } from '../api/auth';
 import { useAuthStore } from '../store/useAuthStore';
+import { useTranslation } from 'react-i18next';
 
 function RegistrationForm() {
   const authorized = useAuthStore((state) => Boolean(state.token));
+  const { t } = useTranslation();
 
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState(null);
@@ -19,13 +21,21 @@ function RegistrationForm() {
       confirmPassword: '',
     },
     validate: {
-      username: (value) =>
-        value.trim().length >= 3 && value.trim().length <= 20
+      username: (value) => {
+        const username = value.trim();
+        if (!username) return t('errors.required');
+        return username.length >= 3 && username.length <= 20
           ? null
-          : 'От 3 до 20 символов',
-      password: (value) => (value.length >= 6 ? null : 'Не менее 6 символов'),
-      confirmPassword: (value, values) =>
-        value === values.password ? null : 'Пароли должны совпадать',
+          : t('errors.lengthUserName');
+      },
+      password: (value) => {
+        if (!value) return t('errors.required');
+        return value.length >= 6 ? null : t('errors.lengthErrorPassword');
+      },
+      confirmPassword: (value, values) => {
+        if (!value) return t('errors.required');
+        return value === values.password ? null : t('errors.notConfirmPassword');
+      },
     },
   });
 
@@ -41,10 +51,12 @@ function RegistrationForm() {
       if (e.status === 409) {
         formRegistration.setFieldError(
           'username',
-          'Пользователь с таким логином уже существует',
+          t('errors.userExists'),
         );
+      } else if (e.code === 'MISSING_AUTH_TOKEN') {
+        setSubmitError(t('errors.missingAuthToken'));
       } else {
-        setSubmitError(e.message ?? 'Произошла ошибка, попробуйте позже');
+        setSubmitError(t('errors.generalError'));
       }
     } finally {
       setSubmitting(false);
@@ -56,30 +68,30 @@ function RegistrationForm() {
   return (
     <Box className="auth-page">
       <div className="auth-card registration-card">
-        <h1>Регистрация</h1>
+        <h1>{t('registration.titleReg')}</h1>
 
         <form onSubmit={formRegistration.onSubmit(handleSubmit)}>
           <TextInput
-            label="Имя пользователя"
+            label={t('registration.userName')}
             key={formRegistration.key('username')}
             {...formRegistration.getInputProps('username')}
           />
 
           <PasswordInput
-            label="Пароль"
+            label={t('login.password')}
             key={formRegistration.key('password')}
             {...formRegistration.getInputProps('password')}
           />
 
           <PasswordInput
-            label="Подтверждение пароля"
+            label={t('registration.confirmPassword')}
             key={formRegistration.key('confirmPassword')}
             {...formRegistration.getInputProps('confirmPassword')}
           />
 
           <Group justify="center" mt="md">
             <Button type="submit" loading={submitting}>
-              Зарегистрироваться
+              {t('registration.registrationBtn')}
             </Button>
           </Group>
           {submitError && (

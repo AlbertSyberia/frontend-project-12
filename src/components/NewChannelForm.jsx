@@ -8,8 +8,10 @@ import { isAuthorized } from '../api/auth';
 import { createChannel } from '../api/channels';
 import { useChatStore } from '../store/useChatStore';
 import { validateChannelName } from '../utils/channelValidation';
+import { useTranslation } from 'react-i18next';
 
 function NewChannelForm({ onClose }) {
+    const { t } = useTranslation();
     const authorized = isAuthorized();
     const queryClient = useQueryClient();
     const { data: channels } = useChannels(authorized);
@@ -22,7 +24,7 @@ function NewChannelForm({ onClose }) {
             nameChannel: '',
         },
         validate: {
-            nameChannel: validateChannelName(channels),
+            nameChannel: validateChannelName(t, channels),
         },
     });
 
@@ -44,7 +46,7 @@ function NewChannelForm({ onClose }) {
             newChannel.reset();
             onClose?.();
         } catch {
-            newChannel.setFieldError('nameChannel', 'Не удалось создать канал');
+            newChannel.setFieldError('nameChannel', t('errors.createErrorChannel'));
         } finally {
             setIsPending(false);
         }
@@ -54,11 +56,10 @@ function NewChannelForm({ onClose }) {
     return (
         <Box>
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                <span>Добавить канал</span>
+                <span>{t('chatPage.addChannel')}</span>
                 <button
                     type="button"
                     className ="control-btn"
-                    aria-label="Закрыть"
                     disabled={isPending}
                     onClick={handleCancel}
                 >
@@ -67,16 +68,18 @@ function NewChannelForm({ onClose }) {
             </div>
             <form onSubmit={handleSubmit}>
                 <TextInput
-                    label="Имя канала"
+                    label={t('chatPage.nameChannel')}
                     key={newChannel.key('nameChannel')}
                     {...newChannel.getInputProps('nameChannel')}
                     disabled={isPending}
                 />
                 <Group justify="flex-end" mt="md">
                     <Button type="button" style={{ cursor: 'pointer' }} variant="default" onClick={handleCancel} disabled={isPending}>
-                        Отменить
+                        {t('common.cancel')}
                     </Button>
-                    <Button type="submit" style={{ cursor: 'pointer' }} loading={isPending} disabled={isPending}>Отправить</Button>
+                    <Button type="submit" style={{ cursor: 'pointer' }} loading={isPending} disabled={isPending}>
+                        {t('common.send')}
+                    </Button>
                 </Group>
             </form>
         </Box>

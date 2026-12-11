@@ -10,8 +10,10 @@ import { ChatMessagesPanel } from '../components/ChatMessagesPanel';
 import { DeleteChannelModal } from '../components/DeleteChannelModal';
 import { RenameChannelModal } from '../components/RenameChannelModal';
 import { useChannelMutations } from '../hooks/useChannelMutations';
+import { useTranslation } from 'react-i18next';
 
 const ChatPage = () => {
+  const { t } = useTranslation()
   const authorized = isAuthorized();
   const setActiveChannel = useChatStore((s) => s.setActiveChannel);
   const [deleteId, setDeleteId] = useState(null);
@@ -28,7 +30,7 @@ const ChatPage = () => {
     setRenameId,
   });
 
-  const deleteTarget = channels?.find((c) => c.id === deleteId);
+ //const deleteTarget = channels?.find((c) => c.id === deleteId);
   const renameTarget = channels?.find((c) => c.id === renameId);
 
   const openDeleteModal = (id) => {
@@ -43,7 +45,7 @@ const ChatPage = () => {
 
   if (!authorized) return <Navigate to="/login" />;
   if (isPending) return <Loader />;
-  if (isError) return <div>Не удалось загрузить каналы</div>;
+  if (isError) return <div>{t('errors.loadErrorChannel')}</div>;
 
   return (
     <div className="chat-page">
@@ -66,7 +68,6 @@ const ChatPage = () => {
       </div>
 
       <DeleteChannelModal
-        channel={deleteTarget}
         opened={Boolean(deleteId)}
         onClose={() => setDeleteId(null)}
         onConfirm={() => removeChannel.mutate(deleteId)}

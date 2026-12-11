@@ -1,9 +1,11 @@
 import { useRef } from 'react';
 import NewChannelForm from './NewChannelForm';
 import ChannelManage from './ChannelManage';
+import { useTranslation } from 'react-i18next';
 
 const ChannelList = ({ channels, activeChannelId, onSelect, onDelete, onRename, isManaging }) => {
   const dialogRef = useRef(null);
+  const { t } = useTranslation();
 
   const openNewChannelDialog = () => {
     const dialog = dialogRef.current;
@@ -16,11 +18,10 @@ const ChannelList = ({ channels, activeChannelId, onSelect, onDelete, onRename, 
   return (
     <aside className="channel-list">
       <div className="channel-list-header">
-        <h3 style={{ marginTop: 0 }}>Каналы</h3>
+        <h3 style={{ marginTop: 0 }}>{t('chatPage.titleChannel')}</h3>
         <button 
           className ="control-btn"
           type="button"
-          aria-label="Добавить канал"
           disabled={isManaging}
           onClick={openNewChannelDialog}
         >

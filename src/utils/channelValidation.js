@@ -1,14 +1,14 @@
 import { hasLength, isNotEmpty } from '@mantine/form';
 
-export const validateChannelName = (channelsOrGetter = [], excludedId = null) => (value) => {
+export const validateChannelName = (t, channelsOrGetter = [], excludedId = null) => (value) => {
   const trimmed = value?.trim() ?? '';
 
-  const emptyError = isNotEmpty('Введите название канала')(trimmed);
+  const emptyError = isNotEmpty(t('chatPage.newChannel'))(trimmed);
   if (emptyError) return emptyError;
 
   const lengthError = hasLength(
     { min: 3, max: 20 },
-    'Имя канала должно быть от 3 до 20 символов',
+    t('errors.lengthErrorChannel')
   )(trimmed);
   if (lengthError) return lengthError;
 
@@ -21,5 +21,5 @@ export const validateChannelName = (channelsOrGetter = [], excludedId = null) =>
     && channel.name.trim().toLowerCase() === trimmed.toLowerCase()
   );
 
-  return duplicate ? 'Канал с таким названием уже существует' : null;
+  return duplicate ? t('errors.channelExists') : null;
 };

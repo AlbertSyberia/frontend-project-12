@@ -1,68 +1,56 @@
 export default {
     login: {
-        title: 'Вход',
-        usernameLabel: 'Ваш ник',
-        passwordLabel: 'Пароль',
-        btn: 'Войти',
-        question: 'Нет аккаунта?',
+        user: 'Ваш ник',
+        password: 'Пароль',
+        title: 'Войти',
     },
     registration: {
-        title: 'Регистрация',
-        username: 'Ваш ник',
-        password: 'Пароль',
-        confirmPassword: 'Подтверждение пароля',
-        btn: 'Зарегистрироваться',
+        titleReg:'Регистрация',
+        registrationBtn: 'Зарегистрироваться',
+        userName: 'Имя пользователя',
+        confirmPassword: 'Подтверждение пароля'
     },
-
-    channel: {
-        add: 'Добавить канал',
-        renameBtn: 'Переименовать',
-        delete: 'Удалить',
+    chatPage: {
+        titleChannel: 'Каналы',
+        addChannel:  'Добавить канал',
         rename: 'Переименовать',
-        newName: 'Название',
+        titleDel: 'Удалить канал',
+        delete: 'Удалить',
+        newChannel: 'Введите название канала',
+        renameTitle: 'Переименовать канал',
         nameChannel: 'Имя канала',
-        questionDelete: 'Удалить канал',
-    },
-    message: {
-        placeholder: 'Введите сообщение...',
+        input: 'Введите сообщение',
     },
     common: {
         chatHeader: 'Hexlet Chat',
+        cancel:'Отменить',
         exit: 'Выйти',
+        send: 'Отправить',
         notFound: 'Страница не найдена',
-        offer: 'Но вы можете перейти',
-        goHome: 'на Главную страницу',
-        cancel: 'Отмена',
-        submit: 'Отправить',
-        loading: 'Загрузка...',
-        question: 'Уверены?',
+        passing: 'Но вы можете перейти',
+        loading: 'Загрузка…',
+        notAccount: 'Нет аккаунта?',
+        return: 'на Главную страницу',
+        assure: 'Уверены?'
     },
-    
     errors: {
-        errorform: {
-            empty: 'Введите имя',
-            minLength: 'Минимум 6 символов',
-            invalidCredentials: 'Неверные имя пользователя или пароль',
-            networkError: 'Ошибка сети, попробуйте позже',
-            channelsError: 'Не удалось загрузить каналы'
-        },
-        errorChannel: {
-            existsСhannel :'Канал с таким названием уже существует',
-            nameLength: 'Имя канала должно быть от 3 до 20 символов',
-            emptyName: 'Введите название канала',
-            renameError: 'Не удалось переименовать канал',
-            createError: 'Не удалось создать канал',
-            deleteError: 'Не удалось удалить канал',
-        },
-        errorRegistration: {
-            existsUser: 'Пользователь с таким именем уже существует',
-            nameLengthUser: 'Имя пользователя должно быть от 3 до 20 символов',
-            passwordLength: 'Пароль должен быть не менее 6 символов',
-            passwordMatch: 'Пароли должны совпадать',
-            networkError: 'Произошла ошибка, попробуйте позже'
-        },
-        errorMessage: {
-            sendError: 'Не удалось отправить сообщение',
-        }
+        //notEnter: 'Не выполнен вход в систему',
+        errDelChannel: 'Не удалось удалить канал',
+        //notToken: 'Ошибка регистрации: отсутствует токен',
+        userExists: 'Пользователь с таким логином уже существует',
+        channelExists: 'Канал с таким названием уже существует',
+        loadErrorChannel: 'Не удалось загрузить каналы',
+        loadErrorMessage: 'Не удалось загрузить сообщения',
+        loginError: 'Неверные имя пользователя или пароль',
+        lengthErrorChannel: 'Имя канала должно быть от 3 до 20 символов',
+        lengthErrorPassword: 'Не менее 6 символов',
+        lengthUserName: 'От 3 до 20 символов',
+        networkError: 'Ошибка сети, попробуйте позже',
+        notConfirmPassword: 'Пароли должны совпадать',
+        required: 'Обязательное поле',
+        missingAuthToken: 'Регистрация не удалась: сервер не вернул токен авторизации',
+        createErrorChannel: 'Не удалось создать канал',
+        generalError: 'Произошла ошибка, попробуйте позже',
+        renameError: 'Не удалось переименовать канал',
     },
 }

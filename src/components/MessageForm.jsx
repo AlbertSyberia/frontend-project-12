@@ -1,7 +1,10 @@
 import { useForm } from '@mantine/form';
 import { Button, TextInput, Group } from '@mantine/core';
+import { useTranslation } from 'react-i18next';
 
 const MessageForm = ({ channelId, onSubmit, isPending, isError }) => {
+  const { t } = useTranslation();
+
   const form = useForm({
     mode: 'uncontrolled',
     initialValues: { text: '' },
@@ -26,7 +29,7 @@ const MessageForm = ({ channelId, onSubmit, isPending, isError }) => {
           <TextInput
             key={form.key('text')}
             {...form.getInputProps('text')}
-            placeholder="Введите сообщение"
+            placeholder={t('chatPage.input')}
             disabled={isPending}
             style={{ flex: 1 }}
           />
@@ -34,7 +37,7 @@ const MessageForm = ({ channelId, onSubmit, isPending, isError }) => {
             &gt;
           </Button>
         </Group>
-        {isError && <div>Message not sent. Check network connection.</div>}
+        {isError && <div>{t('errors.generalError')}</div>}
       </form>
     </div>
   );
