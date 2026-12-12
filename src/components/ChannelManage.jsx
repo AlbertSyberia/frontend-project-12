@@ -9,6 +9,8 @@ function ChannelManage({ onDelete, onRename, disabled }) {
         <Button
           className ="control-btn"
           variant="subtle"
+          aria-label={t('chatPage.channelManage')}
+          title={t('chatPage.channelManage')}
           disabled={disabled}
           onClick={(e) => e.stopPropagation()}
         >
@@ -16,6 +18,7 @@ function ChannelManage({ onDelete, onRename, disabled }) {
         </Button>
       </Menu.Target>
       <Menu.Dropdown>
+        <Menu.Label>{t('chatPage.channelManage')}</Menu.Label>
         <Menu.Item onClick={onDelete} disabled={disabled}>{t('chatPage.delete')}</Menu.Item>
         <Menu.Item onClick={onRename} disabled={disabled}>{t('chatPage.rename')}</Menu.Item>
       </Menu.Dropdown>

@@ -45,7 +45,7 @@ const MessageForm = ({ onSubmit, isPending }) => {
             style={{ flex: 1 }}
           />
           <Button type="submit" loading={isPending}>
-            &gt;
+            +
           </Button>
         </Group>
       </form>

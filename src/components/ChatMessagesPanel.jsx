@@ -36,9 +36,7 @@ export const ChatMessagesPanel = ({ channelId, authorized }) => {
 
   return (
     <>
-      <div className="chat-content">
-        <MessageList messages={messages} />
-      </div>
+      <MessageList messages={messages} />
       <MessageForm
         onSubmit={sendMessage.mutateAsync}
         isPending={sendMessage.isPending}

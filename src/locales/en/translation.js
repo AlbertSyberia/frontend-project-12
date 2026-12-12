@@ -16,6 +16,7 @@ export default {
         rename: 'Rename',
         titleDel: 'Delete channel',
         delete: 'Delete',
+        channelManage: 'Channel management',
         newChannel: 'Enter a channel name',
         renameTitle: 'Rename channel',
         nameChannel: 'Channel name',

@@ -8,7 +8,7 @@ export default {
         titleReg:'Регистрация',
         registrationBtn: 'Зарегистрироваться',
         userName: 'Имя пользователя',
-        confirmPassword: 'Подтверждение пароля'
+        confirmPassword: 'Подтвердите пароль'
     },
     chatPage: {
         titleChannel: 'Каналы',
@@ -16,11 +16,12 @@ export default {
         rename: 'Переименовать',
         titleDel: 'Удалить канал',
         delete: 'Удалить',
+        channelManage: 'Управление каналом',
         newChannel: 'Введите название канала',
         renameTitle: 'Переименовать канал',
         nameChannel: 'Имя канала',
         input: 'Введите сообщение',
-        completedDel: 'Канал удален',
+        completedDel: 'Канал удалён',
         completedRename: 'Канал переименован',
         completedCreate: 'Канал создан',
     },
@@ -48,7 +49,7 @@ export default {
         lengthErrorChannel: 'Имя канала должно быть от 3 до 20 символов',
         lengthErrorPassword: 'Не менее 6 символов',
         lengthUserName: 'От 3 до 20 символов',
-        networkError: 'Ошибка сети, попробуйте позже',
+        networkError: 'Ошибка соединения',
         notConfirmPassword: 'Пароли должны совпадать',
         required: 'Обязательное поле',
         missingAuthToken: 'Регистрация не удалась: сервер не вернул токен авторизации',

@@ -212,8 +212,8 @@ dialog {
 
 .control-btn {
   margin-top: 0;
+  padding: 5px;
   cursor: pointer;
-  border: none;
   background-color: #f8f9fa;
 }
 
@@ -223,4 +223,12 @@ dialog {
   align-items: center;
   justify-content: center;
   margin: 10vh 0;
+}
+
+.list {
+  padding: 0px;
+}
+
+.list:hover {
+  background-color: #ededed;
 }
