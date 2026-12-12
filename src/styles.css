@@ -146,10 +146,6 @@ body,
 
 .message-form-container {
   width: 100%;
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
   padding: 12px clamp(8px, 4vw, 60px) 16px;
   background: #fff;
 }
@@ -221,9 +217,18 @@ dialog {
 
 .control-btn {
   margin-top: 0;
-  padding: 5px;
+  padding: 0 5px;
   cursor: pointer;
-  background-color: #f8f9fa;
+  background-color: transparent;
+  border-radius: 4px;
+  color: black;
+  aspect-ratio: 1;
+}
+
+.control-btn:hover {
+  background-color: #ddd;
+  color: black;
+  aspect-ratio: 1;
 }
 
 .not-found {
@@ -234,10 +239,15 @@ dialog {
   margin: 10vh 0;
 }
 
+.channelName,
 .list {
   padding: 0px;
+  border: 0;
+  background-color: transparent;
 }
 
+.channelName:hover,
 .list:hover {
   background-color: #ededed;
+  border: 0;
 }

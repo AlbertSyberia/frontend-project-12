@@ -2,9 +2,7 @@ import { useForm } from '@mantine/form';
 import { TextInput, Button, Group } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import { useTranslation } from 'react-i18next';
-import filter from 'leo-profanity';
-
-filter.loadDictionary('ru');
+import filter from '../utils/profanityFilter';
 
 const MessageForm = ({ onSubmit, isPending }) => {
   const { t } = useTranslation();

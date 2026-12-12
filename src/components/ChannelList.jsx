@@ -13,6 +13,9 @@ const ChannelList = ({ channels, activeChannelId, onSelect, onDelete, onRename, 
       <div className="channel-list-header">
         <h3 style={{ marginTop: 0 }}>{t('chatPage.titleChannel')}</h3>
         <Button
+          variant="outline"
+          color='gray'
+          className='control-btn'
           disabled={isManaging}
           onClick={() => setModalOpened(true)}
         >
@@ -27,7 +30,9 @@ const ChannelList = ({ channels, activeChannelId, onSelect, onDelete, onRename, 
             className={`list ${channel.id === activeChannelId ? 'active' : ''}`}
             onClick={() => onSelect(channel.id)}
           >
-            <span>{`# ${channel.name}`}</span>
+            <button type="button" className='channelName'>
+              {`# ${channel.name}`}
+            </button>
             {channel.removable && (
               <ChannelManage
                 onDelete={() => onDelete(channel.id)}

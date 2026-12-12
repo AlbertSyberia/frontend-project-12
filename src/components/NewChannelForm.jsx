@@ -10,9 +10,7 @@ import { isAuthorized } from '../api/auth';
 import { createChannel } from '../api/channels';
 import { useChatStore } from '../store/useChatStore';
 import { validateChannelName } from '../utils/channelValidation';
-import filter from 'leo-profanity';
-
-filter.loadDictionary('ru');
+import filter from '../utils/profanityFilter'
 
 const NewChannelForm = ({ opened, onClose }) => {
   const { t } = useTranslation();
