@@ -1,3 +1,4 @@
+import './instrumentBugsink';
 import { BrowserRouter } from 'react-router-dom';
 import { MantineProvider } from '@mantine/core';
 import { Notifications } from '@mantine/notifications';
