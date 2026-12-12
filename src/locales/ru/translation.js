@@ -24,6 +24,12 @@ export default {
         completedDel: 'Канал удалён',
         completedRename: 'Канал переименован',
         completedCreate: 'Канал создан',
+        newMessage: 'Новое сообщение',
+    },
+    count: {
+        messagesCount_one: '{{count}} сообщение',
+        messagesCount_few: '{{count}} сообщения',
+        messagesCount_other: '{{count}} сообщений',
     },
     common: {
         chatHeader: 'Hexlet Chat',

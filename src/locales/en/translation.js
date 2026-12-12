@@ -24,6 +24,11 @@ export default {
         completedDel: 'Channel deleted',
         completedRename: 'Channel renamed',
         completedCreate: 'Channel created',
+        newMessage: 'New message',
+    },
+    count: {
+        messagesCount_one: '{{count}} message',
+        messagesCount_other: '{{count}} messages',
     },
     common: {
         chatHeader: 'Hexlet Chat',

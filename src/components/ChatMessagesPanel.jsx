@@ -1,9 +1,10 @@
 import { Loader } from './Loader';
 import { useEffect } from 'react';
-import { useMessages } from '../hooks/useChat';
+import { useMessages, useChannels } from '../hooks/useChat';
 import { useSendMessage } from '../hooks/useSendMessage';
 import MessageList from './MessageList';
 import MessageForm from './MessageForm';
+import MessageHeder from './MessageHeder';
 import { useTranslation } from 'react-i18next';
 import { notifications } from '@mantine/notifications';
 
@@ -15,6 +16,8 @@ export const ChatMessagesPanel = ({ channelId, authorized }) => {
     isError,
     error,
   } = useMessages(channelId, authorized);
+  
+  const { data: channels } = useChannels();
 
     useEffect(() => {
       if (!isError || !error) return;
@@ -33,9 +36,14 @@ export const ChatMessagesPanel = ({ channelId, authorized }) => {
   if (isPending) return <Loader />;
   if (isError) return <div></div>;
 
+  const currentChannel = channels?.find((channel) => channel.id === channelId);
 
   return (
     <>
+      <MessageHeder
+        channelName={currentChannel?.name}
+        messagesCount={messages.length}
+      />
       <MessageList messages={messages} />
       <MessageForm
         onSubmit={sendMessage.mutateAsync}

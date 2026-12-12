@@ -41,6 +41,7 @@ const MessageForm = ({ onSubmit, isPending }) => {
           <TextInput
             key={form.key('text')}
             {...form.getInputProps('text')}
+            label={t('chatPage.newMessage')}
             placeholder={t('chatPage.input')}
             style={{ flex: 1 }}
           />

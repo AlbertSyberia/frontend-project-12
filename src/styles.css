@@ -113,6 +113,15 @@ body,
   padding-bottom: 92px;
 }
 
+.message-heder {
+  display: flex;
+  flex-direction: column;
+  background: #f8f9fa;
+  border-bottom: 1px solid #ddd;
+  padding: clamp(8px, 1.5vw, 20px);
+  box-shadow: 0 10px 10px #f8f9fa;
+}
+
 .messages {
   width: 100%;
   flex: 1;
