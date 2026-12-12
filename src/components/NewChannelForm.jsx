@@ -10,6 +10,9 @@ import { isAuthorized } from '../api/auth';
 import { createChannel } from '../api/channels';
 import { useChatStore } from '../store/useChatStore';
 import { validateChannelName } from '../utils/channelValidation';
+import filter from 'leo-profanity';
+
+filter.loadDictionary('ru');
 
 function NewChannelForm({ onClose }) {
     const { t } = useTranslation();
@@ -40,7 +43,7 @@ function NewChannelForm({ onClose }) {
         setIsPending(true);
 
         try {
-            const created = await createChannel({ name: values.nameChannel.trim() });
+            const created = await createChannel({ name: filter.clean(values.nameChannel.trim()) });
 
             await queryClient.invalidateQueries({ queryKey: ['channels'] });
             setActiveChannel(created.id);

@@ -2,10 +2,13 @@ import { useForm } from '@mantine/form';
 import { TextInput, Button, Group } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import { useTranslation } from 'react-i18next';
+import filter from 'leo-profanity';
+
+filter.loadDictionary('ru');
 
 const MessageForm = ({ onSubmit, isPending }) => {
   const { t } = useTranslation();
-
+  
   const form = useForm({
     mode: 'uncontrolled',
     initialValues: { text: '' },
@@ -16,7 +19,7 @@ const MessageForm = ({ onSubmit, isPending }) => {
 
   const handleSubmit = form.onSubmit(async (values) => {
     try {
-      await onSubmit({ body: values.text.trim() });
+      await onSubmit({ body: filter.clean(values.text.trim()) });
       form.reset();
     } catch (error) {
       notifications.show({
