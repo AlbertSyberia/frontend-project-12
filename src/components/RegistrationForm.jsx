@@ -55,6 +55,8 @@ function RegistrationForm() {
         );
       } else if (e.code === 'MISSING_AUTH_TOKEN') {
         setSubmitError(t('errors.missingAuthToken'));
+      } else if (e.code === 'NETWORK_ERROR') {
+        setSubmitError(t('errors.networkError'));
       } else {
         setSubmitError(t('errors.generalError'));
       }

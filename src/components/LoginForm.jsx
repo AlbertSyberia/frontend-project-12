@@ -42,9 +42,11 @@ const authorization = useForm({
             } catch (error) {
               if (error.status === 401 || error.status === 400) {
                 setServerError(t('errors.loginError'));
+              } else if (error.code === 'NETWORK_ERROR') {
+                setServerError(t('errors.networkError'));
               } else {
                 console.error(error);
-                setServerError(t('errors.networkError'));
+                setServerError(t('errors.generalError'));
               }
             }
           })}

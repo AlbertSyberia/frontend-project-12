@@ -1,4 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
+import { notifications } from '@mantine/notifications';
 import { deleteChannel, renameChannel } from '../api/channels';
 
 export const useChannelMutations = ({
@@ -8,6 +10,7 @@ export const useChannelMutations = ({
   setDeleteId,
   setRenameId,
 }) => {
+  const { t } = useTranslation()
   const queryClient = useQueryClient();
 
   const removeChannel = useMutation({
@@ -25,6 +28,11 @@ export const useChannelMutations = ({
 
       await queryClient.invalidateQueries({ queryKey: ['channels'] });
       setDeleteId(null);
+
+      notifications.show({
+        title: t('chatPage.completedDel'),
+        color: 'green'
+      })
     },
   });
 
@@ -33,6 +41,11 @@ export const useChannelMutations = ({
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ['channels'] });
       setRenameId(null);
+
+      notifications.show({
+        title: t('chatPage.completedRename'),
+        color: 'green'
+      })
     },
   });
 

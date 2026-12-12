@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Navigate } from 'react-router-dom';
 import { isAuthorized } from '../api/auth';
 import { useChannels } from '../hooks/useChat';
@@ -11,6 +11,7 @@ import { DeleteChannelModal } from '../components/DeleteChannelModal';
 import { RenameChannelModal } from '../components/RenameChannelModal';
 import { useChannelMutations } from '../hooks/useChannelMutations';
 import { useTranslation } from 'react-i18next';
+import { notifications } from '@mantine/notifications';
 
 const ChatPage = () => {
   const { t } = useTranslation()
@@ -19,7 +20,19 @@ const ChatPage = () => {
   const [deleteId, setDeleteId] = useState(null);
   const [renameId, setRenameId] = useState(null);
 
-  const { isPending, isError, data: channels } = useChannels(authorized);
+  const { isPending, isError, error, data: channels } = useChannels(authorized);
+  
+  useEffect(() => {
+    if (!isError || !error) return;
+    const errorKey = error.code === 'NETWORK_ERROR'
+      ? 'errors.networkError'
+      : 'errors.loadErrorChannel';
+    notifications.show({
+      message: t(errorKey),
+      color: 'red',
+    });
+  }, [isError, error, t]);
+
   const activeChannelId = useAutoSelectChannel(channels);
 
   const { removeChannel, patchChannel } = useChannelMutations({
@@ -30,7 +43,6 @@ const ChatPage = () => {
     setRenameId,
   });
 
- //const deleteTarget = channels?.find((c) => c.id === deleteId);
   const renameTarget = channels?.find((c) => c.id === renameId);
 
   const openDeleteModal = (id) => {
@@ -45,7 +57,7 @@ const ChatPage = () => {
 
   if (!authorized) return <Navigate to="/login" />;
   if (isPending) return <Loader />;
-  if (isError) return <div>{t('errors.loadErrorChannel')}</div>;
+  if (isError)  return <div></div>;
 
   return (
     <div className="chat-page">

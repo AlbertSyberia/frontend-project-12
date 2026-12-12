@@ -18,7 +18,7 @@ export const DeleteChannelModal = ({
       if (!isPending) onClose();
     }}
     closeOnClickOutside={!isPending}
-    closeOnEscape={!isPending}
+    closeOnEscape={!isPending} 
     title={t('chatPage.titleDel')}
     centered
   >
@@ -26,7 +26,14 @@ export const DeleteChannelModal = ({
     {isError && <Text c="red" size="sm" mb="md">{t('errors.errDelChannel')}</Text>}
     <Group justify="flex-end">
       <Button variant="default" onClick={onClose} disabled={isPending}>{t('common.cancel')}</Button>
-      <Button color="red" onClick={onConfirm} loading={isPending} disabled={isPending}>{t('chatPage.delete')}</Button>
+      <Button
+        color="red"
+        onClick={onConfirm}
+        loading={isPending}
+        disabled={isPending}
+      >
+          {t('chatPage.delete')}
+      </Button>
     </Group>
   </Modal>
 );

@@ -2,13 +2,14 @@ import { useState } from 'react';
 import { useForm } from '@mantine/form';
 import { Button, TextInput, Group, Box } from '@mantine/core';
 import { useQueryClient } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
+import { notifications } from '@mantine/notifications';
 
 import { useChannels } from '../hooks/useChat';
 import { isAuthorized } from '../api/auth';
 import { createChannel } from '../api/channels';
 import { useChatStore } from '../store/useChatStore';
 import { validateChannelName } from '../utils/channelValidation';
-import { useTranslation } from 'react-i18next';
 
 function NewChannelForm({ onClose }) {
     const { t } = useTranslation();
@@ -45,6 +46,10 @@ function NewChannelForm({ onClose }) {
             setActiveChannel(created.id);
             newChannel.reset();
             onClose?.();
+            notifications.show({
+                title: t('chatPage.completedCreate'),
+                color: 'green'
+            })
         } catch {
             newChannel.setFieldError('nameChannel', t('errors.createErrorChannel'));
         } finally {

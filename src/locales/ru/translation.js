@@ -20,6 +20,9 @@ export default {
         renameTitle: 'Переименовать канал',
         nameChannel: 'Имя канала',
         input: 'Введите сообщение',
+        completedDel: 'Канал удален',
+        completedRename: 'Канал переименован',
+        completedCreate: 'Канал создан',
     },
     common: {
         chatHeader: 'Hexlet Chat',
@@ -52,5 +55,6 @@ export default {
         createErrorChannel: 'Не удалось создать канал',
         generalError: 'Произошла ошибка, попробуйте позже',
         renameError: 'Не удалось переименовать канал',
+        emptyMessage: 'Сообщение не может быть пустым',
     },
 }

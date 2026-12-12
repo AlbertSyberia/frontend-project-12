@@ -1,24 +1,33 @@
 import { useForm } from '@mantine/form';
-import { Button, TextInput, Group } from '@mantine/core';
+import { TextInput, Button, Group } from '@mantine/core';
+import { notifications } from '@mantine/notifications';
 import { useTranslation } from 'react-i18next';
 
-const MessageForm = ({ channelId, onSubmit, isPending, isError }) => {
+const MessageForm = ({ onSubmit, isPending }) => {
   const { t } = useTranslation();
 
   const form = useForm({
     mode: 'uncontrolled',
     initialValues: { text: '' },
     validate: {
-      text: (value) => (value.trim().length ? null : ''),
+      text: (value) => (value.trim().length ? null : t('errors.emptyMessage')),
     },
   });
 
   const handleSubmit = form.onSubmit(async (values) => {
     try {
-      await onSubmit({ body: values.text, channelId });
+      await onSubmit({ body: values.text.trim() });
       form.reset();
-    } catch {
-      // Keep the text in the form so it can be retried.
+    } catch (error) {
+      notifications.show({
+        message: t(
+          error.code === 'NETWORK_ERROR'
+            ? 'errors.networkError'
+            : 'errors.generalError',
+        ),
+        color: 'red',
+        id: 'send-message',
+      });
     }
   });
 
@@ -30,14 +39,12 @@ const MessageForm = ({ channelId, onSubmit, isPending, isError }) => {
             key={form.key('text')}
             {...form.getInputProps('text')}
             placeholder={t('chatPage.input')}
-            disabled={isPending}
             style={{ flex: 1 }}
           />
-          <Button type="submit" style={{cursor: 'pointer', position: 'absolute', right: 0}} loading={isPending}>
+          <Button type="submit" loading={isPending}>
             &gt;
           </Button>
         </Group>
-        {isError && <div>{t('errors.generalError')}</div>}
       </form>
     </div>
   );
