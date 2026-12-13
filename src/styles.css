@@ -239,18 +239,12 @@ dialog {
   margin: 10vh 0;
 }
 
-.channelName,
 .list {
   padding: 0px;
   border: 0;
   background-color: transparent;
 }
 
-.channelName::before {
-  content: '# ';
-}
-
-.channelName:hover,
 .list:hover {
   background-color: #ededed;
   border: 0;

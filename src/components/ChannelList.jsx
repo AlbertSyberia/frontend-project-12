@@ -30,13 +30,14 @@ const ChannelList = ({ channels, activeChannelId, onSelect, onDelete, onRename, 
             className={`list ${channel.id === activeChannelId ? 'active' : ''}`}
             onClick={() => onSelect(channel.id)}
           >
-            <button
+            <Button
               type="button"
-              className='channelName'
+              variant="subtle"
+              color="gray"
               aria-label={`# ${channel.name}`}
             >
               {channel.name}
-            </button>
+            </Button>
             {channel.removable && (
               <ChannelManage
                 onDelete={() => onDelete(channel.id)}

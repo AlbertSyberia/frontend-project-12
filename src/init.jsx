@@ -4,11 +4,9 @@ import { createQueryClient } from './queryClient';
 import SocketProvider from './components/SocketProvider.jsx';
 import { useAuthStore } from './store/useAuthStore';
 import { useChatStore } from './store/useChatStore';
-import { resetSocket } from './socket';
 import './i18next';
 
-const init = () => {
-  resetSocket();
+const init = (socket) => {
   useAuthStore.getState().endSession();
   useChatStore.getState().setActiveChannel(null);
   useChatStore.getState().closeModal();
@@ -17,7 +15,7 @@ const init = () => {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <SocketProvider>
+      <SocketProvider socket={socket}>
         <App />
       </SocketProvider>
     </QueryClientProvider>

@@ -1,18 +1,18 @@
 import { useEffect } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { getSocket, resetSocket } from '../socket';
 import { useAuthStore } from '../store/useAuthStore';
 import { useChatStore } from '../store/useChatStore';
 
-const SocketProvider = ({ children }) => {
+const SocketProvider = ({ children, socket }) => {
   const queryClient = useQueryClient();
   const token = useAuthStore((s) => s.token);
 
   useEffect(() => {
-    if (!token) return undefined;
-
-    const socket = getSocket();
     if (!socket) return undefined;
+    if (!token) {
+      socket.disconnect();
+      return undefined;
+    }
 
     const onNewMessage = () => {
       queryClient.invalidateQueries({ queryKey: ['messages'] });
@@ -36,15 +36,16 @@ const SocketProvider = ({ children }) => {
     socket.on('newChannel', invalidateChannels);
     socket.on('renameChannel', invalidateChannels);
     socket.on('removeChannel', onRemoveChannel);
+    socket.connect();
 
     return () => {
       socket.off('newMessage', onNewMessage);
       socket.off('newChannel', invalidateChannels);
       socket.off('renameChannel', invalidateChannels);
       socket.off('removeChannel', onRemoveChannel);
-      resetSocket();
+      socket.disconnect();
     };
-  }, [token, queryClient]);
+  }, [socket, token, queryClient]);
 
   return children;
 };
