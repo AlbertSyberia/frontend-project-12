@@ -31,7 +31,7 @@ const ChannelList = ({ channels, activeChannelId, onSelect, onDelete, onRename, 
             onClick={() => onSelect(channel.id)}
           >
             <button type="button" className='channelName'>
-              {`# ${channel.name}`}
+              # {`${channel.name}`}
             </button>
             {channel.removable && (
               <ChannelManage

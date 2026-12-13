@@ -43,7 +43,7 @@ const MessageForm = ({ onSubmit, isPending }) => {
             placeholder={t('chatPage.input')}
             style={{ flex: 1 }}
           />
-          <Button type="submit" loading={isPending}>
+          <Button type="submit" aria-label={t('common.send')} loading={isPending}>
             +
           </Button>
         </Group>
