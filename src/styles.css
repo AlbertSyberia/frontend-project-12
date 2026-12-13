@@ -246,6 +246,10 @@ dialog {
   background-color: transparent;
 }
 
+.channelName::before {
+  content: '# ';
+}
+
 .channelName:hover,
 .list:hover {
   background-color: #ededed;
