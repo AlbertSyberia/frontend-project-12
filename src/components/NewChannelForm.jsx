@@ -60,6 +60,7 @@ const NewChannelForm = ({ opened, onClose }) => {
       closeOnEscape={!isPending}
       title={t('chatPage.addChannel')}
       centered
+      transitionProps={{ duration: 0 }}
     >
       <form onSubmit={handleSubmit}>
         <TextInput
