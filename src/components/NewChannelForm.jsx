@@ -4,6 +4,7 @@ import { Modal, TextInput, Group, Button } from '@mantine/core';
 import { useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { notifications } from '@mantine/notifications';
+import { yupResolver } from 'mantine-form-yup-resolver';
 
 import { useChannels } from '../hooks/useChat';
 import { isAuthorized } from '../api/auth';
@@ -23,9 +24,7 @@ const NewChannelForm = ({ opened, onClose }) => {
   const newChannel = useForm({
     mode: 'uncontrolled',
     initialValues: { nameChannel: '' },
-    validate: {
-      nameChannel: validateChannelName(t, channels),
-    },
+    validate: yupResolver(validateChannelName(t, channels)),
   });
 
   const handleSubmit = newChannel.onSubmit(async (values) => {

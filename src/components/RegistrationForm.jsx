@@ -2,9 +2,13 @@ import { useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useForm } from '@mantine/form';
 import { TextInput, PasswordInput, Button, Group, Box,Alert } from '@mantine/core';
+import { useTranslation } from 'react-i18next';
+import * as yup from 'yup';
+import { yupResolver } from 'mantine-form-yup-resolver';
+
 import { sendingRegistration } from '../api/auth';
 import { useAuthStore } from '../store/useAuthStore';
-import { useTranslation } from 'react-i18next';
+
 
 function RegistrationForm() {
   const authorized = useAuthStore((state) => Boolean(state.token));
@@ -13,6 +17,25 @@ function RegistrationForm() {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState(null);
 
+  const registrationSchema = yup.object({
+    username: 
+      yup.string()
+      .trim()
+      .min(3, t('errors.lengthUserName'))
+      .max(20, t('errors.lengthUserName'))
+      .required(t('errors.required')),
+    password:
+      yup.string()
+      .trim()
+      .min(6, t('errors.lengthErrorPassword'))
+      .required(t('errors.required')),
+    confirmPassword:
+      yup.string()
+      .trim()
+      .required(t('errors.required'))
+      .oneOf([yup.ref('password')], t('errors.notConfirmPassword')),
+  })
+
   const formRegistration = useForm({
     mode: 'uncontrolled',
     initialValues: {
@@ -20,23 +43,7 @@ function RegistrationForm() {
       password: '',
       confirmPassword: '',
     },
-    validate: {
-      username: (value) => {
-        const username = value.trim();
-        if (!username) return t('errors.required');
-        return username.length >= 3 && username.length <= 20
-          ? null
-          : t('errors.lengthUserName');
-      },
-      password: (value) => {
-        if (!value) return t('errors.required');
-        return value.length >= 6 ? null : t('errors.lengthErrorPassword');
-      },
-      confirmPassword: (value, values) => {
-        if (!value) return t('errors.required');
-        return value === values.password ? null : t('errors.notConfirmPassword');
-      },
-    },
+    validate: yupResolver(registrationSchema)
   });
 
   const handleSubmit = async (values) => {

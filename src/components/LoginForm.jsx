@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { useForm } from '@mantine/form';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate, Navigate  } from 'react-router-dom';
 import { TextInput, Button, Group, Box, Text } from '@mantine/core';
-import { useNavigate, Navigate } from 'react-router-dom';
-import { sendingAuth, isAuthorized } from '../api/auth';
 import { useTranslation } from 'react-i18next';
+import * as yup from 'yup';
+import { yupResolver } from 'mantine-form-yup-resolver';
+import { sendingAuth, isAuthorized } from '../api/auth';
 
 function LoginForm() {
   const authorized = isAuthorized();
@@ -12,12 +13,19 @@ function LoginForm() {
   const { t } = useTranslation();
   const [serverError, setServerError] = useState(null);
 
+  const authorizationSchema = yup.object({
+    username: yup.string().trim().required(t('errors.required')),
+    password: yup.string().trim().required(t('errors.required')),
+  })
+
 const authorization = useForm({
   mode: 'uncontrolled',
   initialValues: {
     username: '',
     password: '',
   },
+
+  validate: yupResolver(authorizationSchema),
   onValuesChange: () => setServerError(null),
 });
 

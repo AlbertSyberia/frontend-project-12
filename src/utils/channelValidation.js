@@ -1,25 +1,29 @@
-import { hasLength, isNotEmpty } from '@mantine/form';
+import * as yup from 'yup';
 
-export const validateChannelName = (t, channelsOrGetter = [], excludedId = null) => (value) => {
-  const trimmed = value?.trim() ?? '';
+export const validateChannelName = (t, channelsOrGetter = [], excludedId = null) => {
+    
+    const channels = typeof channelsOrGetter === 'function'
+      ? channelsOrGetter() ?? []
+      : channelsOrGetter;
 
-  const emptyError = isNotEmpty(t('chatPage.newChannel'))(trimmed);
-  if (emptyError) return emptyError;
-
-  const lengthError = hasLength(
-    { min: 3, max: 20 },
-    t('errors.lengthErrorChannel')
-  )(trimmed);
-  if (lengthError) return lengthError;
-
-  const channels = typeof channelsOrGetter === 'function'
-    ? (channelsOrGetter() ?? [])
-    : channelsOrGetter;
-
-  const duplicate = channels.some((channel) =>
-    channel.id !== excludedId
-    && channel.name.trim().toLowerCase() === trimmed.toLowerCase()
-  );
-
-  return duplicate ? t('errors.channelExists') : null;
+    const channelSchema = yup.object({
+    nameChannel: 
+    yup.string()
+    .trim()
+    .min(3, t('errors.lengthErrorChannel'))
+    .max(20, t('errors.lengthErrorChannel'))
+    .required(t('chatPage.newChannel'))
+    .test(
+      'duplicate', 
+      t('errors.channelExists'),
+      (value) => {
+        if (!value) return true;
+        return !channels.some((channel) => 
+          channel.id !== excludedId
+          && channel.name.trim().toLowerCase() === value.toLowerCase()
+        )
+    }
+    )
+  })
+  return channelSchema
 };
